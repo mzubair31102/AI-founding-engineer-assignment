@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AEGIS — AEO Scorer &amp; Query Fan-Out</title>
+  <link rel="stylesheet" href="/app/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">◆</span>
+      <div>
+        <h1>AEGIS</h1>
+        <p class="tagline">Answer Engine &amp; Generative Intelligence Suite</p>
+      </div>
+    </div>
+    <span class="byline">Features created by <strong>Muhammad Zubair</strong></span>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="aeo">Feature 1 · AEO Content Scorer</button>
+    <button class="tab" data-tab="fanout">Feature 2 · Query Fan-Out Engine</button>
+  </nav>
+
+  <main>
+    <!-- ================= FEATURE 1 ================= -->
+    <section id="aeo" class="panel active">
+      <h2>AEO Content Scorer</h2>
+      <p class="muted">Score content for AI answer extraction across 3 NLP checks. Paste text/HTML or analyze a URL.</p>
+
+      <div class="input-mode">
+        <label><input type="radio" name="aeo-mode" value="text" checked /> Paste text / HTML</label>
+        <label><input type="radio" name="aeo-mode" value="url" /> Fetch a URL</label>
+      </div>
+
+      <div class="samples">
+        <span class="samples-label">Quick examples (click to load):</span>
+        <button class="chip" data-sample="aeo-good">✅ Well-optimized article</button>
+        <button class="chip" data-sample="aeo-bad">🔴 Poorly-optimized article</button>
+        <button class="chip" data-sample="aeo-url">🔗 Example URL</button>
+      </div>
+
+      <textarea id="aeo-input" rows="10" placeholder="Paste your article HTML or plain text here..."></textarea>
+
+      <button id="aeo-run" class="primary">Analyze content</button>
+
+      <div id="aeo-result" class="result hidden"></div>
+    </section>
+
+    <!-- ================= FEATURE 2 ================= -->
+    <section id="fanout" class="panel">
+      <h2>Query Fan-Out Engine</h2>
+      <p class="muted">Decompose a target query into sub-queries across 6 types, then map content coverage gaps with embeddings.</p>
+
+      <div class="samples">
+        <span class="samples-label">Quick examples (click to load):</span>
+        <button class="chip" data-sample="fo-seo">"best AI writing tool for SEO"</button>
+        <button class="chip" data-sample="fo-crm">"best CRM software"</button>
+        <button class="chip" data-sample="fo-content">+ sample content</button>
+      </div>
+
+      <label class="field-label">Target query</label>
+      <input id="fo-query" type="text" placeholder="e.g. best AI writing tool for SEO" />
+
+      <label class="field-label">Existing content <span class="muted">(optional — enables gap analysis)</span></label>
+      <textarea id="fo-content" rows="7" placeholder="Paste article text here to check coverage gaps..."></textarea>
+
+      <button id="fo-run" class="primary">Generate fan-out</button>
+
+      <div id="fo-result" class="result hidden"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>AEGIS Assignment · FastAPI + spaCy + sentence-transformers + Azure OpenAI</span>
+  </footer>
+
+  <script src="/app/app.js"></script>
+</body>
+</html>
